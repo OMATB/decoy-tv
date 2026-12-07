@@ -7,6 +7,7 @@ internet radio by day.
 ## Updates
 
 Each `releases/vX.Y.Z/` folder holds `firmware.bin` and `version.txt`.
-Pushing a new folder makes a **draft** release automatically. Boards never see
-drafts. Publishing the draft (and marking it Latest) makes it available; the
-board checks at every start-up and installs it if it is newer than what it runs.
+Pushing a new folder publishes it automatically as the Latest release. The
+board checks at every start-up (or on the phone page's Update button) and
+installs it if it is newer than what it runs. A new version that fails within
+60 s of starting is rolled back.

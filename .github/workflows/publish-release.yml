@@ -1,8 +1,7 @@
-# Makes a DRAFT release for each new folder releases/vX.Y.Z/ pushed to main.
-# The folder must hold firmware.bin and version.txt (and may hold notes.md).
-# Boards never see a draft. A person checks it on GitHub and clicks Publish,
-# which also creates the vX.Y.Z tag.
-name: Draft release from folder
+# Publishes a release (marked Latest) for each new folder releases/vX.Y.Z/
+# pushed to main. The folder must hold firmware.bin and version.txt (and may
+# hold notes.md). Boards pick it up at their next start-up.
+name: Publish release from folder
 
 on:
   push:
@@ -15,12 +14,12 @@ permissions:
   contents: write
 
 jobs:
-  draft:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Create draft releases for new folders
+      - name: Publish releases for new folders
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -41,9 +40,9 @@ jobs:
               echo "$TAG already has a release, leaving it alone"
               continue
             fi
-            NOTES="Created automatically. Check it, then click Publish."
+            NOTES="Published automatically."
             if [ -f "$DIR/notes.md" ]; then NOTES="$(cat "$DIR/notes.md")"; fi
             gh release create "$TAG" "$DIR/firmware.bin" "$DIR/version.txt" \
-              --draft --target "$GITHUB_SHA" --title "$TAG" --notes "$NOTES"
-            echo "Draft release $TAG created"
+              --latest --target "$GITHUB_SHA" --title "$TAG" --notes "$NOTES"
+            echo "Release $TAG published"
           done
