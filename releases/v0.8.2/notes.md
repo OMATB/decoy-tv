@@ -1,0 +1,1 @@
+No-internet fallback (game sound, LEDs off; radio retried every 5 min by day). RGB status LED: red connecting, flashing red no internet, blue day, green night, magenta silent, with a 2 s alive blink. Screen backlight off, on for 60 s when touched.
